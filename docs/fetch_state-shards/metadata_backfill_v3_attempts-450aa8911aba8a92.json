@@ -726,13 +726,13 @@
       "not_found_at": 1794681335
     },
     "FC2-PPV-4568972": {
-      "last_attempt": 1795549910,
+      "last_attempt": 1795886343,
       "failures": 0,
-      "status": "success",
-      "attempts": 20,
+      "status": "rejected",
+      "attempts": 21,
       "last_route": "backfill",
-      "http_status": 200,
-      "reason": "",
+      "http_status": 0,
+      "reason": "host_rejected",
       "last_success": 1795549910,
       "metadata": {
         "fc2_market_url": "https://adult.contents.fc2.com/article/4568972/?lang=ja",
@@ -740,7 +740,9 @@
         "fc2_rating": 5.0,
         "fc2_review_count": 19
       },
-      "next_retry_at": 1795593110
+      "next_retry_at": 1795929543,
+      "title_priority": true,
+      "rejections": 1
     },
     "FC2-PPV-4568728": {
       "last_attempt": 1791771786,
@@ -32893,13 +32895,13 @@
       "not_found_at": 1794681335
     },
     "FC2-PPV-4050606": {
-      "last_attempt": 1795549917,
-      "status": "success",
-      "attempts": 20,
+      "last_attempt": 1795886346,
+      "status": "rejected",
+      "attempts": 21,
       "failures": 0,
       "last_route": "backfill",
-      "http_status": 200,
-      "reason": "",
+      "http_status": 0,
+      "reason": "host_rejected",
       "last_success": 1795549917,
       "metadata": {
         "fc2_market_url": "https://adult.contents.fc2.com/article/4050606/?lang=ja",
@@ -32907,7 +32909,9 @@
         "fc2_rating": 5.0,
         "fc2_review_count": 161
       },
-      "next_retry_at": 1795593117
+      "next_retry_at": 1795929546,
+      "title_priority": true,
+      "rejections": 1
     },
     "FC2-PPV-3987318": {
       "last_attempt": 1790568901,
