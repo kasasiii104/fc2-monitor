@@ -9,8 +9,8 @@
   "missav_cycle_completed_at": "2026-11-29 10:47:22",
   "source_retry_at": {},
   "last_discovery": {
-    "checked_at": "2026-11-29 21:54:20",
-    "found_unique": 641,
+    "checked_at": "2026-11-29 22:53:02",
+    "found_unique": 510,
     "sources": {
       "missav": {
         "archive_from": 421,
@@ -22,10 +22,10 @@
         "pages": [],
         "status": "access_limited",
         "stopped_page": 1,
-        "search_items": 641,
+        "search_items": 510,
         "catalog_items": 0,
-        "recent_page_limit": 60,
-        "archive_page_limit": 180,
+        "recent_page_limit": 48,
+        "archive_page_limit": 120,
         "recent_pages": 0,
         "archive_pages": 0,
         "next_page": 421
@@ -43,34 +43,11 @@
         "status": "access_limited"
       }
     },
-    "previous_total": 53277,
+    "previous_total": 53295,
     "new_to_catalog": 0,
     "recent_added": 0,
     "archive_added": 0,
-    "total_after": 53281,
-    "walker_recent_added": 4,
-    "walker_archive_added": 0,
-    "walker_discovery_added": 4,
-    "walker_unseen_before": 14758,
-    "walker_missav_verified": 338,
-    "walker_rejected_missav_404": 334,
-    "walker_cached_dead_skipped": 0,
-    "walker_deferred_unverified": 0,
-    "walker_official_checked": 0,
-    "walker_official_added": 0,
-    "walker_official_not_found": 0,
-    "walker_official_deferred": 0,
-    "walker_budget_exhausted": true,
-    "walker_budget_sec": 150,
-    "walker_elapsed_sec": 151.4,
-    "primary_links_repaired": 0,
-    "walker_official_fastlane_added": 0,
-    "walker_official_fastlane_checked": 0,
-    "walker_official_fastlane_success": 0,
-    "walker_official_fastlane_failed": 0,
-    "walker_official_fastlane_rejected": 0,
-    "walker_official_fastlane_not_found": 0,
-    "walker_official_fastlane_relinked": 0
+    "total_after": 53295
   },
   "missav_repeated_pages": [
     {
@@ -162,7 +139,8 @@
       "search": 1795992854
     },
     "supjav": {
-      "category": 1795992854
+      "category": 1795992854,
+      "search": 1796004524
     }
   }
 }
