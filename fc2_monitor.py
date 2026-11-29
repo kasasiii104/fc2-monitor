@@ -900,14 +900,25 @@ def pending_discovery_cooldowns():
 
 def load_discovery_cooldowns(crawl_state, pending=None):
     """Merge active deadlines from persisted state and, for status, the current run."""
+    warning = f"[source cooldowns] warning: {SOURCE_COOLDOWN_FILE}: "
     try:
         saved = json.loads(SOURCE_COOLDOWN_FILE.read_text(encoding="utf-8"))
+        if isinstance(saved, dict) and "channel_retry_at" in saved:
+            by_source = saved["channel_retry_at"]
+            if not isinstance(by_source, dict):
+                print(warning + "expected a channel_retry_at object")
+            else:
+                if any(not isinstance(deadlines, dict) for deadlines in by_source.values()):
+                    print(warning + "ignoring non-object channel_retry_at entries")
+                if any(type(value) is not int for deadlines in by_source.values()
+                       if isinstance(deadlines, dict) for value in deadlines.values()):
+                    print(warning + "ignoring non-integer channel_retry_at deadlines")
         if not isinstance(saved, dict) or not isinstance(saved.get("source_retry_at"), dict):
             raise ValueError("expected a source_retry_at object")
         if any(type(value) is not int for value in saved["source_retry_at"].values()):
-            print(f"[source cooldowns] warning: {SOURCE_COOLDOWN_FILE}: ignoring non-integer deadlines")
+            print(warning + "ignoring non-integer deadlines")
     except (OSError, ValueError, RecursionError) as exc:
-        print(f"[source cooldowns] warning: {SOURCE_COOLDOWN_FILE}: {str(exc).splitlines()[0]}")
+        print(warning + str(exc).splitlines()[0])
         saved = {}
     return merge_discovery_cooldowns(saved, pending or {}, legacy=crawl_state)
 
@@ -1556,6 +1567,7 @@ def fill_missing_views(items) -> None:
 
     rejection = None
     limited_channels = {}
+    saw_run_deadline = False
 
     def mark_limited(url):
         limited_channels[discovery_channel(url)] = url_retry_at(url)
@@ -1568,13 +1580,14 @@ def fill_missing_views(items) -> None:
         return False
 
     def request(url):
-        nonlocal rejection
+        nonlocal rejection, saw_run_deadline
         rejection = None
         stats["requests"] += 1
         info = fetch_page(url, purpose="supjav")
         if info.get("error") == "run_deadline":
             stats["requests"] -= 1
             stats["status"] = "run_deadline"
+            saw_run_deadline = True
             return None
         if info.get("error") in REJECTION_REASONS:
             rejection = info["error"]
@@ -1657,11 +1670,17 @@ def fill_missing_views(items) -> None:
     stats["pending"] = sum(now >= int((attempts.get(x["code"]) or {}).get("next_retry_at") or 0) for x in items)
     stats["never_checked"] = sum(x["code"] not in attempts for x in items)
     stats["last_success_at"] = now_jst() if updated else (state.get(VIEW_STATS_KEY) or {}).get("last_success_at")
-    if stats["status"] == "access_limited":
+    if limited_channels:
         stats["next_retry_at"] = min(limited_channels.values())
-    elif stats["failed"]:
+    if stats["failed"]:
         stats["status"] = "partial" if updated else "fetch_failed"
-    elif not updated:
+    elif saw_run_deadline:
+        stats["status"] = "run_deadline"
+    elif limited_channels:
+        stats["status"] = "access_limited"
+    elif updated:
+        stats["status"] = "ok"
+    else:
         stats["status"] = "no_measurements" if stats["requests"] else "idle"
     state[VIEW_STATS_KEY] = stats
     save_json(FETCH_STATE_FILE, state)
