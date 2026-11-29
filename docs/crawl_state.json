@@ -9,8 +9,8 @@
   "missav_cycle_completed_at": "2026-11-29 10:47:22",
   "source_retry_at": {},
   "last_discovery": {
-    "checked_at": "2026-11-29 13:54:10",
-    "found_unique": 657,
+    "checked_at": "2026-11-29 14:54:12",
+    "found_unique": 651,
     "sources": {
       "missav": {
         "archive_from": 421,
@@ -22,7 +22,7 @@
         "pages": [],
         "status": "access_limited",
         "stopped_page": 1,
-        "search_items": 657,
+        "search_items": 651,
         "catalog_items": 0,
         "recent_page_limit": 60,
         "archive_page_limit": 180,
@@ -43,33 +43,33 @@
         "status": "access_limited"
       }
     },
-    "previous_total": 52142,
+    "previous_total": 52143,
     "new_to_catalog": 0,
     "recent_added": 0,
     "archive_added": 0,
-    "total_after": 52143,
+    "total_after": 52357,
     "walker_recent_added": 0,
-    "walker_archive_added": 1,
-    "walker_discovery_added": 1,
-    "walker_unseen_before": 15537,
-    "walker_missav_verified": 214,
-    "walker_rejected_missav_404": 625,
-    "walker_cached_dead_skipped": 412,
-    "walker_deferred_unverified": 0,
-    "walker_official_checked": 0,
+    "walker_archive_added": 2,
+    "walker_discovery_added": 2,
+    "walker_unseen_before": 15536,
+    "walker_missav_verified": 216,
+    "walker_rejected_missav_404": 3768,
+    "walker_cached_dead_skipped": 3555,
+    "walker_deferred_unverified": 1,
+    "walker_official_checked": 1,
     "walker_official_added": 0,
     "walker_official_not_found": 0,
-    "walker_official_deferred": 0,
+    "walker_official_deferred": 1,
     "walker_budget_exhausted": true,
     "walker_budget_sec": 150,
-    "walker_elapsed_sec": 151.4,
+    "walker_elapsed_sec": 150.7,
     "primary_links_repaired": 0,
-    "walker_official_fastlane_added": 0,
-    "walker_official_fastlane_checked": 0,
-    "walker_official_fastlane_success": 0,
+    "walker_official_fastlane_added": 212,
+    "walker_official_fastlane_checked": 360,
+    "walker_official_fastlane_success": 212,
     "walker_official_fastlane_failed": 0,
-    "walker_official_fastlane_rejected": 0,
-    "walker_official_fastlane_not_found": 0,
+    "walker_official_fastlane_rejected": 130,
+    "walker_official_fastlane_not_found": 18,
     "walker_official_fastlane_relinked": 0
   },
   "missav_repeated_pages": [
@@ -156,8 +156,7 @@
   ],
   "channel_retry_at": {
     "supjav": {
-      "category": 1795946069,
-      "search": 1795930142
+      "category": 1795946069
     },
     "javdb": {
       "search": 1795946069
