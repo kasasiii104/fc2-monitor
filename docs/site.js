@@ -541,9 +541,29 @@
       invalid_response:"取得形式を確認できず", no_measurements:"再生数を確認できず",
       idle:"今回の確認対象なし", unverified:"順位の再取得待ち", unknown:"未確認"})[report.status] || "取得待ち";
   }
+  function retryDate(timestamp) {
+    return new Date(Number(timestamp) * 1000).toLocaleString("ja-JP", {timeZone:"Asia/Tokyo"}) + "（日本時間）";
+  }
   function retryText(report = {}) {
     return Number(report.next_retry_at) > 0
-      ? " · 再試行目安 " + new Date(Number(report.next_retry_at) * 1000).toLocaleString("ja-JP", {timeZone:"Asia/Tokyo"}) + "（日本時間）" : "";
+      ? " · 再試行目安 " + retryDate(report.next_retry_at) : "";
+  }
+  function channelText(channels) {
+    if (!channels || typeof channels !== "object" || Array.isArray(channels)) return "";
+    const entries = Object.entries(channels);
+    if (entries.length < 2) return "";
+    const labels = {search:"検索", catalog:"カタログ", category:"カテゴリ"};
+    let text = "";
+    for (const [name, channel] of entries) {
+      if (!channel || typeof channel !== "object" || Array.isArray(channel)) return "";
+      const {status, next_retry_at: deadline} = channel;
+      if (status === "available" && deadline === 0) continue;
+      if (status !== "access_limited" || !Number.isFinite(deadline) || deadline <= 0
+          || !Number.isFinite(new Date(deadline * 1000).getTime())) return "";
+      const label = Object.prototype.hasOwnProperty.call(labels, name) ? labels[name] : name;
+      text += " · " + label + "経路 停止中（再開目安 " + retryDate(deadline) + "）";
+    }
+    return text;
   }
   function rankingSummary(period) {
     const report = updateStatus.rankings?.[period];
@@ -570,7 +590,8 @@
       ["作品の取得", d.checked_at ? d.checked_at + "（日本時間） · 新着 " + number(d.recent_added || 0) + "件／過去 " + number(d.archive_added || 0) + "件追加" : "未確認"],
       ["過去作品の巡回", d.next_archive_page ? "次回 " + number(d.next_archive_page) + "ページ目から" : "未確認"],
       ...Object.entries(updateStatus.sources || {}).map(([name, report]) => [
-        ({missav:"MissAV", javdb:"JavDB", supjav:"Supjav"})[name] || name, statusLabel(report) + retryText(report)]),
+        ({missav:"MissAV", javdb:"JavDB", supjav:"Supjav"})[name] || name, statusLabel(report) + retryText(report)
+          + channelText(updateStatus.channels?.[name])]),
       ...homePeriods.map(period => ["MissAV " + rankLabels[period], rankingSummary(period)]),
       ["FC2公式の情報補完", statusLabel(official) + " · 補完待ち " + number(official.pending || 0) + "件" + retryText(official)],
       ["代替情報の補完", "FC2ウォーカー · 直近の評価更新 " + number(updateStatus.fallback?.rating_updated || 0) + "件"],
