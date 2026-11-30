@@ -207,6 +207,7 @@ async function testNumberSort(browser, viewport) {
     assert.match(await p.locator("#syncDetails").innerText(), /本人確認が必要・待機中/);
     assert.match(await p.locator("#syncDetails").innerText(), /再試行目安/);
     assert.match(await p.locator("#syncDetails").innerText(), /次回 357ページ目から/);
+    assert.match(await p.locator("#syncDetails").innerText(), /カタログ経路 停止中（再開目安 /);
     await p.locator("#infoDialog [data-close]").click();
     assert.match(await p.locator('#grid [data-code="FC2-PPV-8000000"] .card-meta').first().innerText(), /0回視聴/);
     assert.doesNotMatch(await p.locator('#grid [data-code="FC2-PPV-8000001"] .card-meta').first().innerText(), /回視聴/);

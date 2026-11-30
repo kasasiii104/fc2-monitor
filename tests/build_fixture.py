@@ -42,7 +42,16 @@ retry_at = int(now.timestamp()) + 3600
 update_status = {
     'version': 1,
     'discovery': {'checked_at': stamp, 'recent_added': 0, 'archive_added': 11, 'next_archive_page': 357},
-    'sources': {'missav': {'status': 'ok'}, 'supjav': {'status': 'access_limited', 'next_retry_at': retry_at}},
+    'sources': {
+        'missav': {'status': 'ok'},
+        'supjav': {'status': 'access_limited', 'next_retry_at': retry_at},
+    },
+    'channels': {
+        'missav': {
+            'search': {'status': 'available', 'next_retry_at': 0},
+            'catalog': {'status': 'access_limited', 'next_retry_at': retry_at},
+        },
+    },
     'rankings': {period: {'status': 'fetch_failed' if period == 'week' else 'ok',
                          'checked_at': stamp, 'last_success_at': previous_stamp if period == 'week' else stamp,
                          'count': count, 'listed_count': count}

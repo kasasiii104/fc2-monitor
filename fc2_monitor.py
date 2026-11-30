@@ -3681,6 +3681,7 @@ def build_update_status(items, crawl=None, state=None):
     retries = load_discovery_cooldowns(crawl, pending_discovery_cooldowns())
     now = now_ts()
     sources = {}
+    channels = {}
     for name in DISCOVERY_CHANNELS:
         report = (discovery.get("sources") or {}).get(name) or {}
         retry = discovery_retry_at(name, retries, now)
@@ -3691,6 +3692,14 @@ def build_update_status(items, crawl=None, state=None):
             status = "retry_due"
         sources[name] = {"status": status, "next_retry_at": retry,
                          "checked_at": discovery.get("checked_at") or ""}
+        source_channels = {}
+        for channel in DISCOVERY_CHANNELS[name]:
+            deadline = channel_retry_at(name, channel, retries)
+            source_channels[channel] = {
+                "status": "access_limited" if deadline > now else "available",
+                "next_retry_at": deadline if deadline > now else 0,
+            }
+        channels[name] = source_channels
     official_block = int(state.get("fc2_market_ekyc_blocked_at") or 0)
     reason = next((rec.get("reason") for rec in (state.get(BACKFILL_ATTEMPTS_KEY) or {}).values()
                    if rec.get("status") == "blocked" and rec.get("last_attempt") == official_block), "")
@@ -3713,7 +3722,7 @@ def build_update_status(items, crawl=None, state=None):
                           "recent_added": int(discovery.get("recent_added") or 0),
                           "archive_added": int(discovery.get("archive_added") or 0),
                           "next_archive_page": int(crawl.get("missav_page") or 0)},
-            "sources": sources, "rankings": ranks, "views": views, "official": official,
+            "sources": sources, "channels": channels, "rankings": ranks, "views": views, "official": official,
             "fallback": {"source": "FC2ウォーカー", "rating_updated": int(walker.get("rating_updated") or 0),
                          "title_updated": int(walker.get("title_updated") or 0)}}
 
