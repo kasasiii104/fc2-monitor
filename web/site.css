@@ -509,6 +509,15 @@ h1 {
   height: 100%;
   object-fit: cover;
 }
+.thumb-fallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: #252525;
+  color: #b8b8b8;
+  font-weight: 700;
+}
 .thumb-link:before {
   content: "FC2-PPV";
   position: absolute;

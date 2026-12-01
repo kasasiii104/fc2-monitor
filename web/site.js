@@ -382,6 +382,24 @@
       ? `<a href="${esc(safe)}" target="_blank" rel="noopener noreferrer" data-external="${esc(code)}" class="${cls}">${label}</a>`
       : "";
   }
+  const failedThumbURLs = new Set();
+  const MAX_FAILED_THUMB_URLS = 2000;
+
+  function thumbFallbackHTML(code) {
+    return `<span class="thumb-fallback">${esc(code)}</span>`;
+  }
+
+  function handleThumbError(event) {
+    const img = event.target;
+    if (!img?.matches?.(".thumb-link > img")) return;
+
+    failedThumbURLs.add(img.src);
+    if (failedThumbURLs.size > MAX_FAILED_THUMB_URLS) {
+      failedThumbURLs.delete(failedThumbURLs.values().next().value);
+    }
+    img.outerHTML = thumbFallbackHTML(img.parentElement.dataset.preview);
+  }
+
   function cardHTML(it, index, explicitRank = 0) {
     const code = esc(it.code),
       url = safeURL(it.url),
@@ -422,7 +440,7 @@
         ? '<span class="card-badge new">新着</span>'
         : "";
     const p = Math.min(1, Math.max(0, Number(progress[it.code]) || 0));
-    const thumbButton = `<button class="thumb-link" type="button" data-preview="${code}" aria-label="${esc(it.title)} のプレビューを再生">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="270">` : ""}</button>`;
+    const thumbButton = `<button class="thumb-link" type="button" data-preview="${code}" aria-label="${esc(it.title)} のプレビューを再生">${thumb && !failedThumbURLs.has(thumb) ? `<img src="${esc(thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="270">` : thumbFallbackHTML(it.code)}</button>`;
     return `<article class="video-card" data-code="${code}" aria-label="${code}"><div class="thumb-shell">${thumbButton}<div class="card-badges">${badge}${saved.has(it.code) ? `<span class="card-badge">保存済み</span>` : ""}</div>${it.duration ? `<span class="duration">${esc(it.duration)}</span>` : ""}<button class="quick-later${later.has(it.code) ? " selected" : ""}" data-later="${code}" aria-label="${later.has(it.code) ? "後で見るから外す" : "後で見るに追加"}" title="後で見る">${icon(later.has(it.code) ? "check" : "clock")}</button>${p ? `<span class="progress-bar" style="width:${p * 100}%"></span>` : ""}</div><div class="card-body">${externalLink(url, esc(it.title), it.code, "card-title") || `<div class="card-title">${esc(it.title)}</div>`}<div class="card-code">${code}${watched.has(it.code) ? '<span class="watched-mark">✓ 視聴済み</span>' : ""}</div><div class="card-meta">${[viewsLabel(it.views), relativeTime(it._ts)].filter(Boolean).join(" · ")}</div><div class="card-meta">${metric || (bestRank(it) ? `MissAV ランキング #${esc(bestRank(it))}` : "評価未取得")}</div><div class="source-row">${sources}</div><button class="icon-button card-more" data-more="${code}" aria-label="${code} のメニュー">${icon("more")}</button></div></article>`;
   }
   function measure() {
@@ -1048,7 +1066,8 @@
       video.loop = true;
       video.playsInline = true;
       video.preload = session.persistent ? "auto" : "metadata";
-      video.poster = safeURL(it.thumb) || "";
+      const poster = safeURL(it.thumb);
+      if (poster && !failedThumbURLs.has(poster)) video.poster = poster;
       // Native playback without a proxy or authentication/referrer workarounds.
       // Requiring anonymous CORS would reject otherwise playable responses.
       video.src = url;
@@ -1441,14 +1460,7 @@
           closeDialog(d);
       }
     });
-  $("grid").addEventListener(
-    "error",
-    (e) => {
-      if (e.target.tagName === "IMG")
-        e.target.parentElement.classList.add("image-missing");
-    },
-    true,
-  );
+  document.addEventListener("error", handleThumbError, true);
   for (const container of [$("grid"), $("rankingRail")]) {
     container.addEventListener("pointerover", (e) => {
       const actionButton = e.target.closest("button");
