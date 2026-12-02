@@ -2095,21 +2095,21 @@
       "examples": []
     },
     "walker_official_fastlane_stats": {
-      "last_run": 1796248508,
+      "last_run": 1796249385,
       "cache_records": 20000,
-      "unseen_before": 12722,
+      "unseen_before": 12523,
       "candidates": 360,
       "checked": 360,
-      "success": 161,
-      "not_found": 29,
+      "success": 168,
+      "not_found": 18,
       "failed": 0,
-      "rejected": 170,
+      "rejected": 174,
       "blocked": 0,
-      "added": 161,
-      "retry_waiting": 1927,
-      "rejected_unresolved_title": 104,
+      "added": 168,
+      "retry_waiting": 2128,
+      "rejected_unresolved_title": 109,
       "workers": 6,
-      "elapsed_sec": 53.5
+      "elapsed_sec": 54.0
     },
     "code_only_title_repair_v1": {
       "last_run": 1796248573,
@@ -2671,7 +2671,7 @@
   },
   "sections": {
     "fc2_market_checked": {
-      "entry_count": 32890,
+      "entry_count": 33096,
       "shards": [
         {
           "path": "fetch_state-shards/fc2_market_checked-df688b08b3271319.json",
@@ -2824,10 +2824,10 @@
           "sha256": "a46626784c667e08278f1b33be6ae9aab057696c250d4cdd3afd2c20f69bda5f"
         },
         {
-          "path": "fetch_state-shards/fc2_market_checked-42bb6f7911baf4ca.json",
-          "count": 1220,
-          "bytes": 42500,
-          "sha256": "42bb6f7911baf4ca64261c6806eb64870de366d332296a5f9522206b8c289d46"
+          "path": "fetch_state-shards/fc2_market_checked-2a90d8854ebe1bf6.json",
+          "count": 1426,
+          "bytes": 49710,
+          "sha256": "2a90d8854ebe1bf66c17312c85397a0733c27f7b116d4ba528ced2664ec26c7c"
         }
       ]
     },
@@ -3029,7 +3029,7 @@
       ]
     },
     "metadata_backfill_v3_attempts": {
-      "entry_count": 55007,
+      "entry_count": 55217,
       "shards": [
         {
           "path": "fetch_state-shards/metadata_backfill_v3_attempts-4bb69a8b0a2730f5.json",
@@ -3314,10 +3314,10 @@
           "sha256": "765767b4bfbab0dbbf60c35d8199f484a50c011cb2b6849f49f86ec26455d9af"
         },
         {
-          "path": "fetch_state-shards/metadata_backfill_v3_attempts-74e9f342f64c6961.json",
-          "count": 1220,
-          "bytes": 743977,
-          "sha256": "74e9f342f64c6961db997a7cb0b08ca1820f5526f67b31adffd5e52ab114f2d1"
+          "path": "fetch_state-shards/metadata_backfill_v3_attempts-2a9ee84fadea01c0.json",
+          "count": 1430,
+          "bytes": 870735,
+          "sha256": "2a9ee84fadea01c02bc1cf3992a24108e63a5d024662b8a6f205b6c714fbddd1"
         }
       ]
     },
@@ -3435,7 +3435,7 @@
       ]
     },
     "walker_official_discovery_checks": {
-      "entry_count": 35670,
+      "entry_count": 36070,
       "shards": [
         {
           "path": "fetch_state-shards/walker_official_discovery_checks-4a763cb96af938cf.json",
@@ -3672,10 +3672,10 @@
           "sha256": "d036ceb6738b0caecbbd96aba07d1b86f1a87627b6d7b6b24e9123fe6e344753"
         },
         {
-          "path": "fetch_state-shards/walker_official_discovery_checks-3f792e19b70674d3.json",
-          "count": 1691,
-          "bytes": 194656,
-          "sha256": "3f792e19b70674d32946b44a562e47c0715216c57347d46f4c8ac5fee95528fe"
+          "path": "fetch_state-shards/walker_official_discovery_checks-a9732ef51e8865b9.json",
+          "count": 2091,
+          "bytes": 240720,
+          "sha256": "a9732ef51e8865b97c3d317982556324c0ed425bd830d195406c9f6f7fa74eb2"
         }
       ]
     }
