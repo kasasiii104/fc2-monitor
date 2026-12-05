@@ -1,5 +1,40 @@
 {
   "checks": {
+    "FC2-PPV-1402000": {
+      "status": "dead",
+      "reason": "all_missav_hosts_404",
+      "http_status": 404,
+      "checked_at": 1796504083,
+      "attempts": 3
+    },
+    "FC2-PPV-1462783": {
+      "status": "dead",
+      "reason": "all_missav_hosts_404",
+      "http_status": 404,
+      "checked_at": 1796504082,
+      "attempts": 3
+    },
+    "FC2-PPV-1560384": {
+      "status": "dead",
+      "reason": "all_missav_hosts_404",
+      "http_status": 404,
+      "checked_at": 1796504081,
+      "attempts": 3
+    },
+    "FC2-PPV-2443744": {
+      "status": "dead",
+      "reason": "all_missav_hosts_404",
+      "http_status": 404,
+      "checked_at": 1796504081,
+      "attempts": 3
+    },
+    "FC2-PPV-2598316": {
+      "status": "dead",
+      "reason": "all_missav_hosts_404",
+      "http_status": 404,
+      "checked_at": 1796504080,
+      "attempts": 3
+    },
     "FC2-PPV-4386976": {
       "status": "unknown",
       "reason": "access_limited",
@@ -26345,41 +26380,6 @@
       "reason": "all_missav_hosts_404",
       "http_status": 404,
       "checked_at": 1796417679,
-      "attempts": 3
-    },
-    "FC2-PPV-1402000": {
-      "status": "dead",
-      "reason": "all_missav_hosts_404",
-      "http_status": 404,
-      "checked_at": 1796417678,
-      "attempts": 3
-    },
-    "FC2-PPV-1462783": {
-      "status": "dead",
-      "reason": "all_missav_hosts_404",
-      "http_status": 404,
-      "checked_at": 1796417677,
-      "attempts": 3
-    },
-    "FC2-PPV-1560384": {
-      "status": "dead",
-      "reason": "all_missav_hosts_404",
-      "http_status": 404,
-      "checked_at": 1796417677,
-      "attempts": 3
-    },
-    "FC2-PPV-2443744": {
-      "status": "dead",
-      "reason": "all_missav_hosts_404",
-      "http_status": 404,
-      "checked_at": 1796417676,
-      "attempts": 3
-    },
-    "FC2-PPV-2598316": {
-      "status": "dead",
-      "reason": "all_missav_hosts_404",
-      "http_status": 404,
-      "checked_at": 1796417675,
       "attempts": 3
     },
     "FC2-PPV-4721269": {
@@ -287481,6 +287481,6 @@
     "catalog_before": 56831,
     "catalog_after": 56831
   },
-  "updated_at": 1796500484,
+  "updated_at": 1796504083,
   "retry_queue": {}
 }
