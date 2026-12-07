@@ -116,7 +116,7 @@ class PreviewRefreshTests(unittest.TestCase):
         self.assertEqual(item['fc2_sample_last_success'], self.now)
         self.assertEqual(item['fc2_sample_retry_at'], self.now + m.PREVIEW_REFRESH_SEC)
 
-    def test_historical_acquisition_has_reserved_slots_without_starving_refresh(self):
+    def test_historical_acquisition_takes_the_full_limit_before_refresh(self):
         pending = [self.item(str(8000000 + i)) for i in range(8)]
         confirmed = [self.item(str(9000000 + i), preview='https://storage1.contents.fc2.com/sample.mp4',
                                preview_source='FC2公式', fc2_sample_checked_at=1) for i in range(8)]
@@ -124,12 +124,29 @@ class PreviewRefreshTests(unittest.TestCase):
              patch.object(m, 'fetch_fc2_sample_assets', return_value=None) as fetch:
             m.refresh_fc2_previews(confirmed + pending)
         codes = [call.args[0] for call in fetch.call_args_list]
-        self.assertEqual(sum(code.startswith('8') for code in codes), 4)
-        self.assertEqual(sum(code.startswith('9') for code in codes), 1)
+        self.assertEqual(sum(code.startswith('8') for code in codes), 5)
+        self.assertEqual(sum(code.startswith('9') for code in codes), 0)
         stats = m.load_json(m.FETCH_STATE_FILE, {})[m.PREVIEW_REFRESH_STATS_KEY]
-        self.assertEqual(stats['never_checked_remaining'], 4)
-        self.assertEqual(stats['backfill_processed'], 4)
-        self.assertEqual(stats['refresh_processed'], 1)
+        self.assertEqual(stats['never_checked_remaining'], 3)
+        self.assertEqual(stats['backfill_processed'], 5)
+        self.assertEqual(stats['refresh_processed'], 0)
+
+    def test_pending_first_allocation_preserves_in_group_order_and_stats(self):
+        for pending_count, backfill_count, refresh_count in ((6, 5, 0), (2, 2, 3), (0, 0, 5)):
+            with self.subTest(pending_count=pending_count):
+                pending = [self.item(str(8000000 + i)) for i in range(pending_count)]
+                confirmed = [self.item(str(9000000 + i), preview='https://storage1.contents.fc2.com/sample.mp4',
+                                       preview_source='FC2公式') for i in range(6)]
+                with patch.object(m, 'PREVIEW_REFRESH_LIMIT', 5), \
+                     patch.object(m, 'fetch_fc2_sample_assets', return_value=None) as fetch:
+                    m.refresh_fc2_previews(confirmed + pending)
+                expected = list(reversed(pending))[:backfill_count] + list(reversed(confirmed))[:refresh_count]
+                self.assertEqual([call.args[0] for call in fetch.call_args_list],
+                                 [item['code_num'] for item in expected])
+                stats = m.load_json(m.FETCH_STATE_FILE, {})[m.PREVIEW_REFRESH_STATS_KEY]
+                self.assertEqual(stats['processed'], 5)
+                self.assertEqual(stats['backfill_processed'], backfill_count)
+                self.assertEqual(stats['refresh_processed'], refresh_count)
 
     def test_unused_lane_capacity_is_reused(self):
         for pending_count, confirmed_count in ((1, 9), (9, 0), (0, 9)):

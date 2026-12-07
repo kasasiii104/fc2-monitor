@@ -3294,10 +3294,8 @@ def refresh_fc2_previews(items) -> None:
     pending = [item for item in candidates if not has_official_preview(item)]
     confirmed = [item for item in candidates if has_official_preview(item)]
     limit = max(0, PREVIEW_REFRESH_LIMIT)
-    # Reserve 80% for acquisition until historical coverage catches up, while
-    # retaining a refresh lane for known samples. Either lane can use spare slots.
-    refresh_count = min(len(confirmed), limit // 5)
-    backfill_count = min(len(pending), limit - refresh_count)
+    # Acquire missing samples first, then use spare slots to recheck known samples.
+    backfill_count = min(len(pending), limit)
     refresh_count = min(len(confirmed), limit - backfill_count)
     batch = pending[:backfill_count] + confirmed[:refresh_count]
     tried = updated = unavailable = rejected = 0
@@ -3689,7 +3687,10 @@ def public_item(item):
     sources = dict(item.get("sources") or {})
     code_num = item.get("code_num") or str(item.get("code", "")).split("-")[-1]
     search_links = extra_sources(code_num)
-    previews = preview_source_urls(item)
+    previews = sorted(
+        preview_source_urls(item),
+        key=lambda url: f".{_fetch_host(url)}".endswith(".fc2.com"),
+    )
     public = {
         "code": item.get("code", ""),
         "code_num": str(code_num),
