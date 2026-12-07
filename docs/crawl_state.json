@@ -9,8 +9,8 @@
   "missav_cycle_completed_at": "2026-12-05 20:54:59",
   "source_retry_at": {},
   "last_discovery": {
-    "checked_at": "2026-12-07 13:54:07",
-    "found_unique": 652,
+    "checked_at": "2026-12-07 14:54:05",
+    "found_unique": 649,
     "sources": {
       "missav": {
         "archive_from": 1801,
@@ -22,7 +22,7 @@
         "pages": [],
         "status": "access_limited",
         "stopped_page": 1,
-        "search_items": 652,
+        "search_items": 649,
         "catalog_items": 0,
         "recent_page_limit": 60,
         "archive_page_limit": 180,
@@ -43,9 +43,9 @@
         "status": "access_limited"
       }
     },
-    "previous_total": 57461,
-    "new_to_catalog": 1,
-    "recent_added": 1,
+    "previous_total": 57462,
+    "new_to_catalog": 0,
+    "recent_added": 0,
     "archive_added": 0,
     "total_after": 57462,
     "walker_recent_added": 0,
@@ -62,7 +62,7 @@
     "walker_official_deferred": 0,
     "walker_budget_exhausted": false,
     "walker_budget_sec": 150,
-    "walker_elapsed_sec": 103.1,
+    "walker_elapsed_sec": 22.6,
     "primary_links_repaired": 0,
     "walker_official_fastlane_added": 0,
     "walker_official_fastlane_checked": 0,
@@ -155,12 +155,6 @@
     }
   ],
   "channel_retry_at": {
-    "supjav": {
-      "category": 1796622846
-    },
-    "javdb": {
-      "search": 1796622846
-    },
     "missav": {
       "catalog": 1796640851
     }
