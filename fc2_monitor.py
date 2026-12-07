@@ -251,11 +251,12 @@ MAX_FETCH_REDIRECTS = 5
 
 class HostNotAllowed(Exception):
     """A fetch boundary rejection, retaining no URL or query."""
-    def __init__(self, purpose, host, hop, reason="host_rejected"):
+    def __init__(self, purpose, host, hop, reason="host_rejected", *, fc2_ekyc=False):
         self.reason = reason
         self.host = host
         self.hop = hop
         self.purpose = purpose
+        self.fc2_ekyc = fc2_ekyc
         super().__init__(f"purpose={purpose} host={host} hop={hop} reason={reason}")
         print(f"[Host rejected] {self}")
 
@@ -265,6 +266,10 @@ def _fetch_host(url):
         return (urlsplit(url).hostname or "").lower().rstrip(".")
     except (ValueError, TypeError, AttributeError):
         return ""
+
+
+def _is_fc2_ekyc_url(url):
+    return _fetch_host(url) == "redirect.fc2.com" and urlsplit(url).path.startswith("/ekyc_auth")
 
 
 def resolve_fetch_purpose(url):
@@ -323,7 +328,8 @@ def guarded_get(url, purpose=None, *, headers, timeout, stream=False):
             except (ValueError, TypeError):
                 raise HostNotAllowed(purpose, "", hop + 1) from None
             if not url_allowed_for(target, purpose):
-                raise HostNotAllowed(purpose, _fetch_host(target), hop + 1)
+                raise HostNotAllowed(purpose, _fetch_host(target), hop + 1,
+                                     fc2_ekyc=_is_fc2_ekyc_url(target))
             if hop == MAX_FETCH_REDIRECTS:
                 raise HostNotAllowed(purpose, _fetch_host(target), hop + 1, "too_many_redirects")
             if _fetch_host(current) != _fetch_host(target):
@@ -362,6 +368,7 @@ PREVIEW_REFRESH_SEC = int(os.environ.get("PREVIEW_REFRESH_SEC", str(18 * 3600)))
 SAMPLE_RETRY_MAX_SEC = 3 * 86400
 PREVIEW_REFRESH_CURSOR_KEY = "preview_refresh_v1_cursor"
 PREVIEW_REFRESH_STATS_KEY = "preview_refresh_v1_stats"
+FC2_SAMPLE_EKYC_KEY = "fc2_sample_ekyc_blocked_at"
 THUMB_BACKFILL_LIMIT = int(os.environ.get("THUMB_BACKFILL_LIMIT", "200"))
 THUMB_BACKFILL_ATTEMPTS_KEY = "thumbnail_backfill_v1_attempted_at"
 THUMB_BACKFILL_STATS_KEY = "thumbnail_backfill_v1_stats"
@@ -3094,7 +3101,19 @@ def _absolute_fc2_asset(raw) -> str:
         return ""
 
 
+def _fc2_sample_host_stopped(state, now):
+    stop = state.get("fc2_market_host_stop") or {}
+    return _FC2_STOPPED_THIS_RUN or now < int(stop.get("until") or 0)
+
+
+def fc2_sample_blocked(state, now):
+    blocked_at = int(state.get(FC2_SAMPLE_EKYC_KEY) or 0)
+    return bool(_fc2_sample_host_stopped(state, now)
+                or (blocked_at and now - blocked_at < FAIL_SKIP_SEC))
+
+
 def fetch_fc2_sample_assets(code_num: str):
+    """Fetch sample metadata. An empty dict is valid JSON without usable assets."""
     if run_deadline_reached("FC2 sample", 1):
         return {"outcome": "deferred"}
     url = f"https://adult.contents.fc2.com/api/v2/videos/{code_num}/sample"
@@ -3108,6 +3127,9 @@ def fetch_fc2_sample_assets(code_num: str):
         res = guarded_get(url, "fc2_official", headers=headers, timeout=25)
     except HostNotAllowed as exc:
         if exc.host == "redirect.fc2.com":
+            if exc.fc2_ekyc:
+                print(f"[FC2 sample] FC2-PPV-{code_num} blocked_by=eKYC")
+                return {"outcome": "blocked", "reason": "eKYC"}
             print(f"[FC2 sample] FC2-PPV-{code_num} status=0 usable=False")
             return None
         return {"outcome": "rejected", "reason": exc.reason}
@@ -3115,10 +3137,16 @@ def fetch_fc2_sample_assets(code_num: str):
         print(f"[FC2 sample] FC2-PPV-{code_num} error={type(e).__name__}")
         return None
 
+    final_url = str(getattr(res, "url", None) or url)
+    if _is_fc2_ekyc_url(final_url):
+        print(f"[FC2 sample] FC2-PPV-{code_num} blocked_by=eKYC")
+        return {"outcome": "blocked", "reason": "eKYC"}
+    if _fetch_host(final_url) == "redirect.fc2.com":
+        print(f"[FC2 sample] FC2-PPV-{code_num} status={res.status_code} usable=False")
+        return None
     if res.status_code in (403, 429):
         return {"outcome": "blocked", "http_status": res.status_code, "retry_after": res.headers.get("Retry-After")}
-    final_url = str(res.url or url)
-    if res.status_code != 200 or "redirect.fc2.com/ekyc_auth" in final_url:
+    if res.status_code != 200:
         print(f"[FC2 sample] FC2-PPV-{code_num} status={res.status_code} usable=False")
         return None
     try:
@@ -3127,7 +3155,7 @@ def fetch_fc2_sample_assets(code_num: str):
         print(f"[FC2 sample] FC2-PPV-{code_num} status=200 json=False")
         return None
     if not isinstance(data, dict):
-        return None
+        return {}
 
     def asset(*keys):
         return next((value for key in keys if (value := _absolute_fc2_asset(data.get(key)))), "")
@@ -3143,8 +3171,29 @@ def fetch_fc2_sample_assets(code_num: str):
     if isinstance(raw_preview, str) and raw_preview and not preview:
         return {"outcome": "rejected", "reason": "media_host_rejected", "poster": poster}
     if not usable:
-        return None
+        return {}
     return {"preview": preview, "poster": poster}
+
+
+def _record_fc2_sample_access(state, meta, carried):
+    """Persist shared access stops and return the reason to stop this lane."""
+    if meta is None:
+        return ""
+    if meta.get("http_status") in (403, 429):
+        record_fc2_host_stop(state, meta["http_status"], meta.get("retry_after"), now_ts())
+        log_fc2_carryover(state, carried)
+        return "host_stop"
+    outcome = meta.get("outcome")
+    if outcome == "deferred":
+        return "deadline"
+    if outcome == "blocked" and meta.get("reason") == "eKYC":
+        state[FC2_SAMPLE_EKYC_KEY] = now_ts()
+        save_json(FETCH_STATE_FILE, state)
+        return "eKYC"
+    if (outcome is None or meta.get("reason") == "media_host_rejected") and FC2_SAMPLE_EKYC_KEY in state:
+        del state[FC2_SAMPLE_EKYC_KEY]
+        save_json(FETCH_STATE_FILE, state)
+    return ""
 
 
 def sample_checked_at(item, previous_attempt=0):
@@ -3252,18 +3301,19 @@ def refresh_fc2_previews(items) -> None:
     refresh_count = min(len(confirmed), limit - backfill_count)
     batch = pending[:backfill_count] + confirmed[:refresh_count]
     tried = updated = unavailable = rejected = 0
+    stopped_by = ""
     for item in batch:
         if run_deadline_reached("refresh_fc2_previews", max(0, len(batch) - tried)):
+            stopped_by = "deadline"
             break
-        if fc2_market_blocked(state, now_ts()):
+        checked_at = now_ts()
+        if fc2_sample_blocked(state, checked_at):
+            stopped_by = "host_stop" if _fc2_sample_host_stopped(state, checked_at) else "eKYC"
             break
         num = str(item.get("code_num") or str(item.get("code", "")).split("-")[-1])
         meta = fetch_fc2_sample_assets(num)
-        if meta and meta.get("http_status") in (403, 429):
-            record_fc2_host_stop(state, meta["http_status"], meta.get("retry_after"), now_ts())
-            log_fc2_carryover(state, max(0, len(batch) - tried))
-            break
-        if meta and meta.get("outcome") == "deferred":
+        stopped_by = _record_fc2_sample_access(state, meta, len(batch) - tried)
+        if stopped_by:
             break
         tried += 1
         before = (item.get("preview"), item.get("preview_source"))
@@ -3280,6 +3330,7 @@ def refresh_fc2_previews(items) -> None:
     state.pop(PREVIEW_REFRESH_CURSOR_KEY, None)
     state[PREVIEW_REFRESH_STATS_KEY] = {
         "last_run": now, "candidates": len(candidates), "processed": tried,
+        "stopped_by": stopped_by,
         "updated": updated, "unavailable": unavailable, "rejected": rejected,
         "backfill_processed": backfill_count, "refresh_processed": refresh_count,
         "never_checked_remaining": sum(not sample_checked_at(item) for item in items),
@@ -3298,18 +3349,14 @@ def enrich_fc2_sample_assets(items) -> None:
     for item_index, item in enumerate(items):
         if run_deadline_reached("enrich_fc2_sample_assets", len(items) - item_index):
             break
-        if tried >= FC2_SAMPLE_FETCH_LIMIT or fc2_market_blocked(state, now_ts()):
+        if tried >= FC2_SAMPLE_FETCH_LIMIT or fc2_sample_blocked(state, now_ts()):
             break
         code = item.get("code") or ""
         num = str(item.get("code_num") or code.split("-")[-1])
         if not code or not num.isdigit() or not sample_retry_due(item, now):
             continue
         meta = fetch_fc2_sample_assets(num)
-        if meta and meta.get("http_status") in (403, 429):
-            record_fc2_host_stop(state, meta["http_status"], meta.get("retry_after"), now_ts())
-            log_fc2_carryover(state, max(0, len(items) - tried))
-            break
-        if meta and meta.get("outcome") == "deferred":
+        if _record_fc2_sample_access(state, meta, len(items) - tried):
             break
         tried += 1
         apply_fc2_sample_result(item, meta, now)
@@ -3329,9 +3376,9 @@ def run_thumbnail_backfill(items) -> None:
     attempts = raw_attempts if isinstance(raw_attempts, dict) else {}
     now = now_ts()
 
-    # A Fourhoi cover is only a best-effort default. Prioritize records whose
-    # thumbnail has never been confirmed/replaced by the FC2 official poster.
+    # Repair recent Fourhoi thumbnails first, then keep the usual retry order.
     candidates = []
+    fourhoi_candidates = []
     cooldown_skipped = 0
     live_codes = set()
     for item in items:
@@ -3347,25 +3394,36 @@ def run_thumbnail_backfill(items) -> None:
         if not sample_retry_due(item, now, attempts.get(code, 0)):
             cooldown_skipped += 1
             continue
-        candidates.append(item)
+        host = _fetch_host(item.get("thumb"))
+        if host == "fourhoi.com" or host.endswith(".fourhoi.com"):
+            fourhoi_candidates.append(item)
+        else:
+            candidates.append(item)
 
+    def fourhoi_order(item):
+        first_seen = item.get("first_seen")
+        code_num = int(item.get("code_num") or item["code"].split("-")[-1])
+        return (first_seen if isinstance(first_seen, str) else "", code_num)
+
+    fourhoi_candidates.sort(key=fourhoi_order, reverse=True)
     candidates.sort(key=lambda item: sample_backfill_order(item, attempts.get(item["code"], 0)))
-    batch = candidates[:max(0, THUMB_BACKFILL_LIMIT)]
+    batch = (fourhoi_candidates + candidates)[:max(0, THUMB_BACKFILL_LIMIT)]
 
     tried = poster_updated = preview_updated = failed = rejected = 0
+    stopped_by = ""
     for item in batch:
         if run_deadline_reached("run_thumbnail_backfill", max(0, len(batch) - tried)):
+            stopped_by = "deadline"
             break
-        if fc2_market_blocked(state, now_ts()):
+        checked_at = now_ts()
+        if fc2_sample_blocked(state, checked_at):
+            stopped_by = "host_stop" if _fc2_sample_host_stopped(state, checked_at) else "eKYC"
             break
         code = item.get("code") or ""
         num = str(item.get("code_num") or code.split("-")[-1])
         meta = fetch_fc2_sample_assets(num)
-        if meta and meta.get("http_status") in (403, 429):
-            record_fc2_host_stop(state, meta["http_status"], meta.get("retry_after"), now_ts())
-            log_fc2_carryover(state, max(0, len(batch) - tried))
-            break
-        if meta and meta.get("outcome") == "deferred":
+        stopped_by = _record_fc2_sample_access(state, meta, len(batch) - tried)
+        if stopped_by:
             break
         tried += 1
         attempts[code] = now
@@ -3391,9 +3449,11 @@ def run_thumbnail_backfill(items) -> None:
     remaining = sum(1 for item in items if item.get("thumb_source") != "FC2公式")
     stats = {
         "last_run": now,
-        "candidates_before": len(candidates),
+        "candidates_before": len(fourhoi_candidates) + len(candidates),
+        "fourhoi_candidates": len(fourhoi_candidates),
         "cooldown_skipped": cooldown_skipped,
         "processed": tried,
+        "stopped_by": stopped_by,
         "poster_updated": poster_updated,
         "rejected": rejected,
         "preview_updated": preview_updated,

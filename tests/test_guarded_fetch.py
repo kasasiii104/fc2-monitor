@@ -163,9 +163,9 @@ class GuardedFetchTests(unittest.TestCase):
         self.get.side_effect = [response(302, "https://missav.live/next"), response(url="https://missav.live/next")]
         self.assertEqual(m.guarded_get("https://missav.ws/start", headers={}, timeout=1).url, "https://missav.live/next")
 
-    def test_sample_ekyc_returns_none_without_following(self):
+    def test_sample_ekyc_returns_blocked_without_following(self):
         self.get.return_value = response(302, "https://redirect.fc2.com/ekyc_auth?secret=value")
-        self.assertIsNone(m.fetch_fc2_sample_assets("8000001"))
+        self.assertEqual(m.fetch_fc2_sample_assets("8000001"), {"outcome": "blocked", "reason": "eKYC"})
         self.get.assert_called_once()
 
     def test_rejection_logs_and_attributes_contain_no_url(self):
