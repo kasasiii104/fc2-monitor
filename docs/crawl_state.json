@@ -9,8 +9,8 @@
   "missav_cycle_completed_at": "2026-12-07 21:54:19",
   "source_retry_at": {},
   "last_discovery": {
-    "checked_at": "2026-12-08 10:54:19",
-    "found_unique": 587,
+    "checked_at": "2026-12-08 11:40:22",
+    "found_unique": 468,
     "sources": {
       "missav": {
         "archive_from": 601,
@@ -22,10 +22,10 @@
         "pages": [],
         "status": "access_limited",
         "stopped_page": 1,
-        "search_items": 587,
+        "search_items": 468,
         "catalog_items": 0,
-        "recent_page_limit": 60,
-        "archive_page_limit": 180,
+        "recent_page_limit": 48,
+        "archive_page_limit": 120,
         "recent_pages": 0,
         "archive_pages": 0,
         "next_page": 601
@@ -43,34 +43,11 @@
         "status": "access_limited"
       }
     },
-    "previous_total": 57467,
-    "new_to_catalog": 2,
-    "recent_added": 2,
+    "previous_total": 57469,
+    "new_to_catalog": 0,
+    "recent_added": 0,
     "archive_added": 0,
-    "total_after": 57469,
-    "walker_recent_added": 0,
-    "walker_archive_added": 0,
-    "walker_discovery_added": 0,
-    "walker_unseen_before": 11945,
-    "walker_missav_verified": 208,
-    "walker_rejected_missav_404": 11598,
-    "walker_cached_dead_skipped": 11390,
-    "walker_deferred_unverified": 0,
-    "walker_official_checked": 0,
-    "walker_official_added": 0,
-    "walker_official_not_found": 0,
-    "walker_official_deferred": 0,
-    "walker_budget_exhausted": false,
-    "walker_budget_sec": 150,
-    "walker_elapsed_sec": 23.5,
-    "primary_links_repaired": 0,
-    "walker_official_fastlane_added": 0,
-    "walker_official_fastlane_checked": 0,
-    "walker_official_fastlane_success": 0,
-    "walker_official_fastlane_failed": 0,
-    "walker_official_fastlane_rejected": 0,
-    "walker_official_fastlane_not_found": 0,
-    "walker_official_fastlane_relinked": 0
+    "total_after": 57469
   },
   "missav_repeated_pages": [
     {
@@ -156,13 +133,16 @@
   ],
   "channel_retry_at": {
     "missav": {
-      "catalog": 1796705658
+      "catalog": 1796705658,
+      "detail": 1796741424,
+      "ranking": 1796741755
     },
     "javdb": {
       "search": 1796716457
     },
     "supjav": {
-      "category": 1796716457
+      "category": 1796716457,
+      "search": 1796741424
     }
   }
 }
