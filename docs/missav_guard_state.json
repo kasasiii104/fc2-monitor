@@ -1,11 +1,11 @@
 {
   "checks": {
     "FC2-PPV-1839969": {
-      "status": "unknown",
-      "reason": "access_limited",
-      "http_status": 403,
-      "checked_at": 1797198871,
-      "attempts": 1
+      "status": "dead",
+      "reason": "all_missav_hosts_404",
+      "http_status": 404,
+      "checked_at": 1797206064,
+      "attempts": 3
     },
     "FC2-PPV-1494241": {
       "status": "dead",
@@ -286356,6 +286356,6 @@
     "catalog_before": 60147,
     "catalog_after": 60147
   },
-  "updated_at": 1797198871,
+  "updated_at": 1797206064,
   "retry_queue": {}
 }
