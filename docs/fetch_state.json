@@ -2015,21 +2015,21 @@
       "examples": []
     },
     "walker_official_fastlane_stats": {
-      "last_run": 1797281743,
+      "last_run": 1797284769,
       "cache_records": 20000,
-      "unseen_before": 11163,
+      "unseen_before": 10994,
       "candidates": 360,
       "checked": 360,
-      "success": 137,
-      "not_found": 47,
+      "success": 169,
+      "not_found": 14,
       "failed": 0,
-      "rejected": 176,
+      "rejected": 177,
       "blocked": 0,
-      "added": 137,
-      "retry_waiting": 1076,
-      "rejected_unresolved_title": 66,
+      "added": 169,
+      "retry_waiting": 1308,
+      "rejected_unresolved_title": 68,
       "workers": 6,
-      "elapsed_sec": 58.4
+      "elapsed_sec": 48.1
     },
     "code_only_title_repair_v1": {
       "last_run": 1797281816,
@@ -2632,7 +2632,7 @@
   },
   "sections": {
     "fc2_market_checked": {
-      "entry_count": 39445,
+      "entry_count": 39646,
       "shards": [
         {
           "path": "fetch_state-shards/fc2_market_checked-311b9518ec50538c.json",
@@ -2809,10 +2809,10 @@
           "sha256": "0ce1c66ba2d261e2ad4dad0de67198bf3b42d2126ec8a95c8ed942b03260d0a1"
         },
         {
-          "path": "fetch_state-shards/fc2_market_checked-8f2f77f80ee7c529.json",
-          "count": 3084,
-          "bytes": 107691,
-          "sha256": "8f2f77f80ee7c5294c57e187be28caaebdd43506f8dbac20e86e2b1f7112033d"
+          "path": "fetch_state-shards/fc2_market_checked-054bb556d87d3237.json",
+          "count": 3285,
+          "bytes": 114660,
+          "sha256": "054bb556d87d323773fd2fbab18612010abba670bcb893b7f598fbf88c84a148"
         }
       ]
     },
@@ -3020,7 +3020,7 @@
       ]
     },
     "metadata_backfill_v3_attempts": {
-      "entry_count": 61500,
+      "entry_count": 61701,
       "shards": [
         {
           "path": "fetch_state-shards/metadata_backfill_v3_attempts-e93c3d21058dfbea.json",
@@ -3329,10 +3329,10 @@
           "sha256": "7583acf8f7cf5796c88d9447b3d95f322c0e51f072b0119b0992825749f30803"
         },
         {
-          "path": "fetch_state-shards/metadata_backfill_v3_attempts-6a2b79783570841c.json",
-          "count": 3294,
-          "bytes": 1947776,
-          "sha256": "6a2b79783570841ce9af1b0505258fd149dd4b7ad34b58a943b8d79449a64691"
+          "path": "fetch_state-shards/metadata_backfill_v3_attempts-630b707f04c896da.json",
+          "count": 3495,
+          "bytes": 2070487,
+          "sha256": "630b707f04c896daf86b403ff3383f8def0ca5f6b43982fabce482383f9830e0"
         }
       ]
     },
@@ -3450,7 +3450,7 @@
       ]
     },
     "walker_official_discovery_checks": {
-      "entry_count": 23556,
+      "entry_count": 23946,
       "shards": [
         {
           "path": "fetch_state-shards/walker_official_discovery_checks-0497208c0956ccd6.json",
@@ -3531,10 +3531,10 @@
           "sha256": "54025a7f1f0dfb404dcb0de8a9e73b2e17ce815edb1aafdd879286cc43118542"
         },
         {
-          "path": "fetch_state-shards/walker_official_discovery_checks-b8f64f05c56356da.json",
+          "path": "fetch_state-shards/walker_official_discovery_checks-a34d96265c67487e.json",
           "count": 319,
           "bytes": 36242,
-          "sha256": "b8f64f05c56356da0290027fddd429e2209ab755c65e431046f107818ad34ef2"
+          "sha256": "a34d96265c67487e2ad1ce8f7034cc2635a09053cbc87c42bac576c5f36c5c9c"
         },
         {
           "path": "fetch_state-shards/walker_official_discovery_checks-ece4ab556a79bc5d.json",
@@ -3573,10 +3573,10 @@
           "sha256": "23321f1229b8037eac903105a87cb40f68cd41f876d1489078df63e999790051"
         },
         {
-          "path": "fetch_state-shards/walker_official_discovery_checks-4c24bbfcc974905f.json",
-          "count": 32,
-          "bytes": 3958,
-          "sha256": "4c24bbfcc974905f2281a7cbdfe7e7c2cf47550d38d54539e11fba58c5faf6dd"
+          "path": "fetch_state-shards/walker_official_discovery_checks-9e371db7a1d23aa0.json",
+          "count": 422,
+          "bytes": 48761,
+          "sha256": "9e371db7a1d23aa0e8df5400f692aa8932040e67bcbba1690bd3114fac4826aa"
         }
       ]
     }
