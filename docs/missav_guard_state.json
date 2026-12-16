@@ -1,5 +1,19 @@
 {
   "checks": {
+    "FC2-PPV-863273": {
+      "status": "dead",
+      "reason": "all_missav_hosts_404",
+      "http_status": 404,
+      "checked_at": 1797458068,
+      "attempts": 3
+    },
+    "FC2-PPV-863267": {
+      "status": "dead",
+      "reason": "all_missav_hosts_404",
+      "http_status": 404,
+      "checked_at": 1797458068,
+      "attempts": 3
+    },
     "FC2-PPV-4854105": {
       "status": "alive",
       "reason": "detail_200",
@@ -286727,20 +286741,6 @@
       "http_status": 404,
       "checked_at": 1795546514,
       "attempts": 3
-    },
-    "FC2-PPV-806055": {
-      "status": "dead",
-      "reason": "all_missav_hosts_404",
-      "http_status": 404,
-      "checked_at": 1795546514,
-      "attempts": 3
-    },
-    "FC2-PPV-806060": {
-      "status": "dead",
-      "reason": "all_missav_hosts_404",
-      "http_status": 404,
-      "checked_at": 1795546513,
-      "attempts": 3
     }
   },
   "last_audit": {
@@ -286753,6 +286753,6 @@
     "catalog_before": 63962,
     "catalog_after": 63962
   },
-  "updated_at": 1797456460,
+  "updated_at": 1797458069,
   "retry_queue": {}
 }
