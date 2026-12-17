@@ -35,8 +35,7 @@
     "walker_canonical_title_repair",
     "walker_official_discovery_checks",
     "walker_official_fastlane_stats",
-    "code_only_title_repair_v1",
-    "fc2_market_ekyc_blocked_at"
+    "code_only_title_repair_v1"
   ],
   "inline": {
     "title_fail": {
@@ -2004,8 +2003,8 @@
       "last_success_at": null
     },
     "walker_canonical_title_repair": {
-      "last_run": 1797512076,
-      "items": 64358,
+      "last_run": 1797515803,
+      "items": 64537,
       "pending_before": 394,
       "cache_matches": 0,
       "repaired": 0,
@@ -2016,27 +2015,27 @@
       "examples": []
     },
     "walker_official_fastlane_stats": {
-      "last_run": 1797512071,
+      "last_run": 1797515742,
       "cache_records": 20000,
       "unseen_before": 8709,
       "candidates": 360,
-      "checked": 0,
-      "success": 0,
-      "not_found": 0,
+      "checked": 360,
+      "success": 144,
+      "not_found": 43,
       "failed": 0,
-      "rejected": 0,
+      "rejected": 173,
       "blocked": 0,
-      "added": 0,
+      "added": 144,
       "retry_waiting": 868,
       "rejected_unresolved_title": 85,
       "workers": 6,
-      "elapsed_sec": 1.2
+      "elapsed_sec": 51.7
     },
     "code_only_title_repair_v1": {
-      "last_run": 1797512078,
+      "last_run": 1797515805,
       "rolled_back_generic_or_ambiguous": 0,
       "pending_before": 327,
-      "due": 167,
+      "due": 207,
       "tried": 40,
       "repaired": 0,
       "stored_repaired": 0,
@@ -2050,20 +2049,20 @@
         "FC2-PPV-4993187": 1793911888,
         "FC2-PPV-4991147": 1793911888,
         "FC2-PPV-4990511": 1794691768,
-        "FC2-PPV-4990430": 1797501286,
-        "FC2-PPV-4989948": 1797501286,
-        "FC2-PPV-4989588": 1797501286,
-        "FC2-PPV-4986734": 1797501286,
+        "FC2-PPV-4990430": 1797515805,
+        "FC2-PPV-4989948": 1797515805,
+        "FC2-PPV-4989588": 1797515805,
+        "FC2-PPV-4986734": 1797515805,
         "FC2-PPV-4984078": 1794602026,
         "FC2-PPV-4981668": 1793214591,
         "FC2-PPV-4981561": 1793290609,
         "FC2-PPV-4979809": 1794602026,
         "FC2-PPV-4979379": 1794602026,
-        "FC2-PPV-4978784": 1797501286,
+        "FC2-PPV-4978784": 1797515805,
         "FC2-PPV-4976255": 1794602026,
         "FC2-PPV-4975798": 1793258171,
         "FC2-PPV-4975620": 1794602026,
-        "FC2-PPV-4975541": 1797501286,
+        "FC2-PPV-4975541": 1797515805,
         "FC2-PPV-4974654": 1795539614,
         "FC2-PPV-4972817": 1793958831,
         "FC2-PPV-4971620": 1793478125,
@@ -2167,7 +2166,7 @@
         "FC2-PPV-4908412": 1793824599,
         "FC2-PPV-4907806": 1796889543,
         "FC2-PPV-4906732": 1793885176,
-        "FC2-PPV-4906444": 1797501286,
+        "FC2-PPV-4906444": 1797515805,
         "FC2-PPV-4904881": 1793824599,
         "FC2-PPV-4903955": 1792970689,
         "FC2-PPV-4903657": 1794381074,
@@ -2176,7 +2175,7 @@
         "FC2-PPV-4902092": 1796889543,
         "FC2-PPV-4901921": 1796889543,
         "FC2-PPV-4901451": 1792970689,
-        "FC2-PPV-4901173": 1797501286,
+        "FC2-PPV-4901173": 1797515805,
         "FC2-PPV-4900904": 1793737559,
         "FC2-PPV-4900512": 1796889543,
         "FC2-PPV-4899209": 1792970689,
@@ -2184,8 +2183,8 @@
         "FC2-PPV-4897343": 1792970689,
         "FC2-PPV-4896534": 1796889543,
         "FC2-PPV-4896108": 1793798129,
-        "FC2-PPV-4895224": 1797501286,
-        "FC2-PPV-4895221": 1797501286,
+        "FC2-PPV-4895224": 1797515805,
+        "FC2-PPV-4895221": 1797515805,
         "FC2-PPV-4894033": 1793798129,
         "FC2-PPV-4892594": 1792970689,
         "FC2-PPV-4887454": 1793798129,
@@ -2209,7 +2208,7 @@
         "FC2-PPV-4874536": 1793567671,
         "FC2-PPV-4874178": 1794484336,
         "FC2-PPV-4872975": 1795604351,
-        "FC2-PPV-4870718": 1797501286,
+        "FC2-PPV-4870718": 1797515805,
         "FC2-PPV-4870640": 1795604351,
         "FC2-PPV-4870555": 1795604351,
         "FC2-PPV-4869293": 1795604351,
@@ -2219,12 +2218,12 @@
         "FC2-PPV-4867745": 1794317856,
         "FC2-PPV-4867610": 1793916149,
         "FC2-PPV-4866542": 1794317856,
-        "FC2-PPV-4866435": 1797501286,
+        "FC2-PPV-4866435": 1797515805,
         "FC2-PPV-4865706": 1794317856,
         "FC2-PPV-4865386": 1794317856,
         "FC2-PPV-4864507": 1794317856,
         "FC2-PPV-4864483": 1794317856,
-        "FC2-PPV-4863991": 1797501286,
+        "FC2-PPV-4863991": 1797515805,
         "FC2-PPV-4862181": 1794085742,
         "FC2-PPV-4859848": 1794085742,
         "FC2-PPV-4859160": 1794085742,
@@ -2238,50 +2237,50 @@
         "FC2-PPV-4853854": 1794085742,
         "FC2-PPV-4853837": 1794085742,
         "FC2-PPV-4852711": 1794085742,
-        "FC2-PPV-4852092": 1797501286,
-        "FC2-PPV-4852091": 1797501286,
+        "FC2-PPV-4852092": 1797515805,
+        "FC2-PPV-4852091": 1797515805,
         "FC2-PPV-4850729": 1793762184,
-        "FC2-PPV-4849379": 1797501286,
-        "FC2-PPV-4848439": 1797501286,
+        "FC2-PPV-4849379": 1797515805,
+        "FC2-PPV-4848439": 1797515805,
         "FC2-PPV-4846863": 1794853747,
         "FC2-PPV-4845263": 1794085742,
         "FC2-PPV-4844853": 1794853747,
-        "FC2-PPV-4844791": 1797501286,
+        "FC2-PPV-4844791": 1797515805,
         "FC2-PPV-4843615": 1794853747,
         "FC2-PPV-4841695": 1794816038,
         "FC2-PPV-4839440": 1793762184,
         "FC2-PPV-4839349": 1794816038,
         "FC2-PPV-4838935": 1793762184,
-        "FC2-PPV-4837550": 1797501286,
+        "FC2-PPV-4837550": 1797515805,
         "FC2-PPV-4835119": 1793762184,
-        "FC2-PPV-4832393": 1797501286,
+        "FC2-PPV-4832393": 1797515805,
         "FC2-PPV-4832072": 1794586785,
-        "FC2-PPV-4831162": 1797501286,
+        "FC2-PPV-4831162": 1797515805,
         "FC2-PPV-4829452": 1794703541,
-        "FC2-PPV-4829176": 1797501286,
+        "FC2-PPV-4829176": 1797515805,
         "FC2-PPV-4828994": 1795409991,
         "FC2-PPV-4827494": 1795463945,
         "FC2-PPV-4827462": 1793491781,
-        "FC2-PPV-4825894": 1797501286,
+        "FC2-PPV-4825894": 1797515805,
         "FC2-PPV-4824641": 1793491781,
         "FC2-PPV-4822304": 1793491781,
-        "FC2-PPV-4820866": 1797501286,
+        "FC2-PPV-4820866": 1797515805,
         "FC2-PPV-4820693": 1793491781,
         "FC2-PPV-4819559": 1793491781,
-        "FC2-PPV-4818020": 1797501286,
-        "FC2-PPV-4817622": 1797501286,
+        "FC2-PPV-4818020": 1797515805,
+        "FC2-PPV-4817622": 1797515805,
         "FC2-PPV-4816199": 1793491781,
         "FC2-PPV-4814291": 1793491781,
         "FC2-PPV-4814101": 1793491781,
-        "FC2-PPV-4814027": 1797501286,
+        "FC2-PPV-4814027": 1797515805,
         "FC2-PPV-4813856": 1793491781,
         "FC2-PPV-4811827": 1793491781,
         "FC2-PPV-4811114": 1794658254,
         "FC2-PPV-4809976": 1793491781,
-        "FC2-PPV-4809920": 1797501286,
+        "FC2-PPV-4809920": 1797515805,
         "FC2-PPV-4809916": 1793491781,
         "FC2-PPV-4807765": 1794658254,
-        "FC2-PPV-4805199": 1797501286,
+        "FC2-PPV-4805199": 1797515805,
         "FC2-PPV-4804475": 1794658254,
         "FC2-PPV-4803428": 1794658254,
         "FC2-PPV-4803293": 1794018344,
@@ -2294,12 +2293,12 @@
         "FC2-PPV-5001885": 1793911888,
         "FC2-PPV-5001646": 1793818631,
         "FC2-PPV-5001004": 1793911888,
-        "FC2-PPV-4979498": 1797501286,
+        "FC2-PPV-4979498": 1797515805,
         "FC2-PPV-4474582": 1797512078,
         "FC2-PPV-4465686": 1797512078,
         "FC2-PPV-4458008": 1797512078,
-        "FC2-PPV-4800677": 1797501286,
-        "FC2-PPV-4799675": 1797501286,
+        "FC2-PPV-4800677": 1797515805,
+        "FC2-PPV-4799675": 1797515805,
         "FC2-PPV-4799110": 1795054880,
         "FC2-PPV-4797874": 1796891954,
         "FC2-PPV-4797204": 1796891954,
@@ -2307,12 +2306,12 @@
         "FC2-PPV-4796690": 1795054880,
         "FC2-PPV-4796676": 1796891954,
         "FC2-PPV-4796362": 1795054880,
-        "FC2-PPV-4793463": 1797501286,
-        "FC2-PPV-4793310": 1797501286,
-        "FC2-PPV-4793278": 1797501286,
-        "FC2-PPV-4793271": 1797501286,
-        "FC2-PPV-4793264": 1797501286,
-        "FC2-PPV-4792518": 1797501286,
+        "FC2-PPV-4793463": 1797515805,
+        "FC2-PPV-4793310": 1797515805,
+        "FC2-PPV-4793278": 1797515805,
+        "FC2-PPV-4793271": 1797515805,
+        "FC2-PPV-4793264": 1797515805,
+        "FC2-PPV-4792518": 1797515805,
         "FC2-PPV-5004054": 1794144019,
         "FC2-PPV-4791763": 1797504873,
         "FC2-PPV-4791724": 1797504873,
@@ -2326,7 +2325,7 @@
         "FC2-PPV-4790112": 1797504873,
         "FC2-PPV-4789315": 1797504873,
         "FC2-PPV-4789202": 1797504873,
-        "FC2-PPV-5004146": 1797501286,
+        "FC2-PPV-5004146": 1797515805,
         "FC2-PPV-5002293": 1797040487,
         "FC2-PPV-4996024": 1794339892,
         "FC2-PPV-4987708": 1794339892,
@@ -2533,7 +2532,7 @@
         "FC2-PPV-3867091": 1796730963,
         "FC2-PPV-3844513": 1795802087,
         "FC2-PPV-3837904": 1797493596,
-        "FC2-PPV-5009540": 1797501286,
+        "FC2-PPV-5009540": 1797515805,
         "FC2-PPV-3834098": 1797493596,
         "FC2-PPV-3797603": 1797493596,
         "FC2-PPV-3750185": 1797493596,
@@ -2629,12 +2628,11 @@
       },
       "rejected": 0,
       "rejections": {}
-    },
-    "fc2_market_ekyc_blocked_at": 1797468916
+    }
   },
   "sections": {
     "fc2_market_checked": {
-      "entry_count": 42036,
+      "entry_count": 42211,
       "shards": [
         {
           "path": "fetch_state-shards/fc2_market_checked-a25787bc50754dd2.json",
@@ -2811,10 +2809,10 @@
           "sha256": "0ce1c66ba2d261e2ad4dad0de67198bf3b42d2126ec8a95c8ed942b03260d0a1"
         },
         {
-          "path": "fetch_state-shards/fc2_market_checked-e40426449b03c08b.json",
+          "path": "fetch_state-shards/fc2_market_checked-21b2bc7c79910f33.json",
           "count": 3802,
           "bytes": 132676,
-          "sha256": "e40426449b03c08bf94f391a6763345fb1a9509f73d4d8eb7aefc0e511b0a977"
+          "sha256": "21b2bc7c79910f336300c41a7e68e2c502ab06070a12f5db2557d43395215e12"
         },
         {
           "path": "fetch_state-shards/fc2_market_checked-16debcdfb966535e.json",
@@ -2829,10 +2827,10 @@
           "sha256": "5d89bbd2b25968411dc3754422461b99fa63d687a21c08ee41b45b7c585df16a"
         },
         {
-          "path": "fetch_state-shards/fc2_market_checked-0f6b30aa3ca7bd40.json",
-          "count": 978,
-          "bytes": 34080,
-          "sha256": "0f6b30aa3ca7bd40a6972322e64db0cdfe3c9bfad4ee95d787dae450b8859baf"
+          "path": "fetch_state-shards/fc2_market_checked-4d541918f6def4cc.json",
+          "count": 1153,
+          "bytes": 40185,
+          "sha256": "4d541918f6def4ccce7cd8c9e6c2b053235d9e558f167a9ead62601450818ed3"
         }
       ]
     },
@@ -3040,7 +3038,7 @@
       ]
     },
     "metadata_backfill_v3_attempts": {
-      "entry_count": 64095,
+      "entry_count": 64270,
       "shards": [
         {
           "path": "fetch_state-shards/metadata_backfill_v3_attempts-3cfe4b6d0d846ce6.json",
@@ -3367,10 +3365,10 @@
           "sha256": "299a784a3ccfc838a3e38e60e2be61a343d72dbca1163dc52c460caed56b9de4"
         },
         {
-          "path": "fetch_state-shards/metadata_backfill_v3_attempts-f1b7403650def647.json",
-          "count": 1283,
-          "bytes": 687222,
-          "sha256": "f1b7403650def6477d49d432b886e4da258f3f3d07437fe1f281016e0ecb99e1"
+          "path": "fetch_state-shards/metadata_backfill_v3_attempts-098480ec18780053.json",
+          "count": 1458,
+          "bytes": 795488,
+          "sha256": "098480ec18780053a104d941f208532468f7f803d0a0620311142149910cacfa"
         }
       ]
     },
@@ -3488,7 +3486,7 @@
       ]
     },
     "walker_official_discovery_checks": {
-      "entry_count": 24145,
+      "entry_count": 24181,
       "shards": [
         {
           "path": "fetch_state-shards/walker_official_discovery_checks-946cdb69a4d8c11b.json",
@@ -3605,28 +3603,28 @@
           "sha256": "6f821527d62103663c8dc6d09c017ba83a8dc5f46d9af391653c832ed2d5ae51"
         },
         {
-          "path": "fetch_state-shards/walker_official_discovery_checks-b1e9b2a9cae3316a.json",
+          "path": "fetch_state-shards/walker_official_discovery_checks-411807071d357d92.json",
           "count": 4576,
-          "bytes": 496561,
-          "sha256": "b1e9b2a9cae3316a34d785dd3cabf2513225723c745298268c1152025c26cf73"
+          "bytes": 496556,
+          "sha256": "411807071d357d926c7d5982048298114def5f34b52f62d851cd5c8c5cf2629f"
         },
         {
-          "path": "fetch_state-shards/walker_official_discovery_checks-fc2020df418827c7.json",
+          "path": "fetch_state-shards/walker_official_discovery_checks-8b2e5cda50499364.json",
           "count": 712,
-          "bytes": 77265,
-          "sha256": "fc2020df418827c7fc4cd166caeaa2acdedd812e7af49ee98b2a8b1193bf82e4"
+          "bytes": 77225,
+          "sha256": "8b2e5cda50499364aa4f0d028d6d78a25d951e49f25bfcdfdcf93026da5ac189"
         },
         {
-          "path": "fetch_state-shards/walker_official_discovery_checks-a2d754c8b7c0877b.json",
+          "path": "fetch_state-shards/walker_official_discovery_checks-984f38309519871b.json",
           "count": 519,
           "bytes": 56970,
-          "sha256": "a2d754c8b7c0877b44f26f6f98160f2327ea9fc810fc0c34528f7cfa26cd1006"
+          "sha256": "984f38309519871b03b90deb458934f12772203463a7be5248ab3c2a982d0816"
         },
         {
-          "path": "fetch_state-shards/walker_official_discovery_checks-47b29e67827c5f0d.json",
-          "count": 1657,
-          "bytes": 188189,
-          "sha256": "47b29e67827c5f0d6ff0f219c0f9b0e24f6f4410b2aa829a9ca6ac52a2a6b02c"
+          "path": "fetch_state-shards/walker_official_discovery_checks-a9808b9a5770ae10.json",
+          "count": 1693,
+          "bytes": 189317,
+          "sha256": "a9808b9a5770ae1050a4414a8c6ca1f80d9815a84dc548fb18e9bda20986e387"
         }
       ]
     }
