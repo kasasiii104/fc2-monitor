@@ -9,8 +9,8 @@
   "missav_cycle_completed_at": "2026-12-22 21:54:46",
   "source_retry_at": {},
   "last_discovery": {
-    "checked_at": "2026-12-23 14:54:33",
-    "found_unique": 678,
+    "checked_at": "2026-12-23 15:43:17",
+    "found_unique": 540,
     "sources": {
       "missav": {
         "archive_from": 781,
@@ -22,10 +22,10 @@
         "pages": [],
         "status": "access_limited",
         "stopped_page": 1,
-        "search_items": 678,
+        "search_items": 540,
         "catalog_items": 0,
-        "recent_page_limit": 60,
-        "archive_page_limit": 180,
+        "recent_page_limit": 48,
+        "archive_page_limit": 120,
         "recent_pages": 0,
         "archive_pages": 0,
         "next_page": 781
@@ -47,30 +47,7 @@
     "new_to_catalog": 0,
     "recent_added": 0,
     "archive_added": 0,
-    "total_after": 69274,
-    "walker_recent_added": 0,
-    "walker_archive_added": 0,
-    "walker_discovery_added": 0,
-    "walker_unseen_before": 8524,
-    "walker_missav_verified": 43,
-    "walker_rejected_missav_404": 8220,
-    "walker_cached_dead_skipped": 8177,
-    "walker_deferred_unverified": 0,
-    "walker_official_checked": 0,
-    "walker_official_added": 0,
-    "walker_official_not_found": 0,
-    "walker_official_deferred": 0,
-    "walker_budget_exhausted": false,
-    "walker_budget_sec": 150,
-    "walker_elapsed_sec": 25.3,
-    "primary_links_repaired": 0,
-    "walker_official_fastlane_added": 0,
-    "walker_official_fastlane_checked": 0,
-    "walker_official_fastlane_success": 0,
-    "walker_official_fastlane_failed": 0,
-    "walker_official_fastlane_rejected": 0,
-    "walker_official_fastlane_not_found": 0,
-    "walker_official_fastlane_relinked": 0
+    "total_after": 69274
   },
   "missav_repeated_pages": [
     {
@@ -176,7 +153,8 @@
   ],
   "channel_retry_at": {
     "supjav": {
-      "category": 1798026860
+      "category": 1798026860,
+      "search": 1798051633
     },
     "javdb": {
       "search": 1798026860
