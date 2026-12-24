@@ -1,5 +1,12 @@
 {
   "checks": {
+    "FC2-PPV-5023970": {
+      "status": "dead",
+      "reason": "all_missav_hosts_404",
+      "http_status": 404,
+      "checked_at": 1798142071,
+      "attempts": 3
+    },
     "FC2-PPV-2749754": {
       "status": "alive",
       "reason": "detail_200",
@@ -17907,13 +17914,6 @@
       "live_url": "https://missav.ws/dm13/ja/fc2-ppv-3643924",
       "checked_at": 1798062050,
       "attempts": 1
-    },
-    "FC2-PPV-5023970": {
-      "status": "dead",
-      "reason": "all_missav_hosts_404",
-      "http_status": 404,
-      "checked_at": 1798052276,
-      "attempts": 3
     },
     "FC2-PPV-4673949": {
       "status": "alive",
@@ -288997,6 +288997,6 @@
     "catalog_before": 69884,
     "catalog_after": 69884
   },
-  "updated_at": 1798128148,
+  "updated_at": 1798142111,
   "retry_queue": {}
 }
