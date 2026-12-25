@@ -1,34 +1,593 @@
 {
-  "missav_page": 1981,
+  "missav_page": 61,
   "supjav_page": 765,
   "javdb_page": 129,
   "recovery_until": {
     "javdb_page": 159
   },
-  "missav_cycle": 42,
-  "missav_cycle_completed_at": "2026-12-24 09:55:15",
+  "missav_cycle": 43,
+  "missav_cycle_completed_at": "2026-12-25 21:54:43",
   "source_retry_at": {},
   "last_discovery": {
-    "checked_at": "2026-12-25 09:54:18",
-    "found_unique": 36,
+    "checked_at": "2026-12-25 21:54:43",
+    "found_unique": 960,
     "sources": {
       "missav": {
         "archive_from": 1981,
-        "last_archive": {
-          "page": 1980,
-          "fingerprint": "a40e8463125cf13a",
-          "head_fingerprint": "a775ca0ee31f3a28"
-        },
-        "pages": [],
-        "status": "access_limited",
-        "stopped_page": 1,
-        "search_items": 36,
-        "catalog_items": 0,
+        "pages": [
+          {
+            "page": 1,
+            "current_page": 1,
+            "items": 12,
+            "fingerprint": "d43cc10feb34c547",
+            "added_to_batch": 12
+          },
+          {
+            "page": 2,
+            "current_page": 2,
+            "items": 12,
+            "fingerprint": "bf634f799fc47bd2",
+            "added_to_batch": 12
+          },
+          {
+            "page": 3,
+            "current_page": 3,
+            "items": 12,
+            "fingerprint": "830df7da69b405f8",
+            "added_to_batch": 12
+          },
+          {
+            "page": 4,
+            "current_page": 4,
+            "items": 12,
+            "fingerprint": "be2f3156644974b4",
+            "added_to_batch": 12
+          },
+          {
+            "page": 5,
+            "current_page": 5,
+            "items": 12,
+            "fingerprint": "60d28a08865bd77d",
+            "added_to_batch": 12
+          },
+          {
+            "page": 6,
+            "current_page": 6,
+            "items": 12,
+            "fingerprint": "98bb5368a166aba1",
+            "added_to_batch": 12
+          },
+          {
+            "page": 7,
+            "current_page": 7,
+            "items": 12,
+            "fingerprint": "daff613045470d9c",
+            "added_to_batch": 12
+          },
+          {
+            "page": 8,
+            "current_page": 8,
+            "items": 12,
+            "fingerprint": "be4c002599381039",
+            "added_to_batch": 12
+          },
+          {
+            "page": 9,
+            "current_page": 9,
+            "items": 12,
+            "fingerprint": "4e9d2a70403f32ff",
+            "added_to_batch": 12
+          },
+          {
+            "page": 10,
+            "current_page": 10,
+            "items": 12,
+            "fingerprint": "e6c13a6d7f6adaca",
+            "added_to_batch": 12
+          },
+          {
+            "page": 11,
+            "current_page": 11,
+            "items": 12,
+            "fingerprint": "f644c91e5983308a",
+            "added_to_batch": 12
+          },
+          {
+            "page": 12,
+            "current_page": 12,
+            "items": 12,
+            "fingerprint": "14607aeff642e88d",
+            "added_to_batch": 12
+          },
+          {
+            "page": 13,
+            "current_page": 13,
+            "items": 12,
+            "fingerprint": "3bd21780966a5998",
+            "added_to_batch": 12
+          },
+          {
+            "page": 14,
+            "current_page": 14,
+            "items": 12,
+            "fingerprint": "9024bd7b7d12c7c1",
+            "added_to_batch": 12
+          },
+          {
+            "page": 15,
+            "current_page": 15,
+            "items": 12,
+            "fingerprint": "748070781c48471f",
+            "added_to_batch": 12
+          },
+          {
+            "page": 16,
+            "current_page": 16,
+            "items": 12,
+            "fingerprint": "73606e5559729366",
+            "added_to_batch": 12
+          },
+          {
+            "page": 17,
+            "current_page": 17,
+            "items": 12,
+            "fingerprint": "657229d64ddc8a71",
+            "added_to_batch": 12
+          },
+          {
+            "page": 18,
+            "current_page": 18,
+            "items": 12,
+            "fingerprint": "d3e86be2343f983a",
+            "added_to_batch": 12
+          },
+          {
+            "page": 19,
+            "current_page": 19,
+            "items": 12,
+            "fingerprint": "081d7eca69331715",
+            "added_to_batch": 12
+          },
+          {
+            "page": 20,
+            "current_page": 20,
+            "items": 12,
+            "fingerprint": "ffb0bcc3fe34a138",
+            "added_to_batch": 12
+          },
+          {
+            "page": 21,
+            "current_page": 21,
+            "items": 12,
+            "fingerprint": "4e98773a25a10850",
+            "added_to_batch": 12
+          },
+          {
+            "page": 22,
+            "current_page": 22,
+            "items": 12,
+            "fingerprint": "afe4a990f3307b6d",
+            "added_to_batch": 12
+          },
+          {
+            "page": 23,
+            "current_page": 23,
+            "items": 12,
+            "fingerprint": "5abe75df2e090fb8",
+            "added_to_batch": 12
+          },
+          {
+            "page": 24,
+            "current_page": 24,
+            "items": 12,
+            "fingerprint": "b5018049eee7edf8",
+            "added_to_batch": 12
+          },
+          {
+            "page": 25,
+            "current_page": 25,
+            "items": 12,
+            "fingerprint": "20374e0e96f5983f",
+            "added_to_batch": 12
+          },
+          {
+            "page": 26,
+            "current_page": 26,
+            "items": 12,
+            "fingerprint": "e74d04d8964cb57b",
+            "added_to_batch": 12
+          },
+          {
+            "page": 27,
+            "current_page": 27,
+            "items": 12,
+            "fingerprint": "6d9bbe684451f82e",
+            "added_to_batch": 12
+          },
+          {
+            "page": 28,
+            "current_page": 28,
+            "items": 12,
+            "fingerprint": "78c37cda4dfcb0d2",
+            "added_to_batch": 12
+          },
+          {
+            "page": 29,
+            "current_page": 29,
+            "items": 12,
+            "fingerprint": "d9972bea6a369563",
+            "added_to_batch": 12
+          },
+          {
+            "page": 30,
+            "current_page": 30,
+            "items": 12,
+            "fingerprint": "ec7b573b3353ba2e",
+            "added_to_batch": 12
+          },
+          {
+            "page": 31,
+            "current_page": 31,
+            "items": 12,
+            "fingerprint": "9a82eb3dc1562616",
+            "added_to_batch": 12
+          },
+          {
+            "page": 32,
+            "current_page": 32,
+            "items": 12,
+            "fingerprint": "0406dd049c3f4b99",
+            "added_to_batch": 12
+          },
+          {
+            "page": 33,
+            "current_page": 33,
+            "items": 12,
+            "fingerprint": "dc2a971f6b27f429",
+            "added_to_batch": 12
+          },
+          {
+            "page": 34,
+            "current_page": 34,
+            "items": 12,
+            "fingerprint": "dd350955682afeee",
+            "added_to_batch": 12
+          },
+          {
+            "page": 35,
+            "current_page": 35,
+            "items": 12,
+            "fingerprint": "3b8c1727a30c5586",
+            "added_to_batch": 12
+          },
+          {
+            "page": 36,
+            "current_page": 36,
+            "items": 12,
+            "fingerprint": "771a78e8cafdf7c3",
+            "added_to_batch": 12
+          },
+          {
+            "page": 37,
+            "current_page": 37,
+            "items": 12,
+            "fingerprint": "d77e6653450fdec3",
+            "added_to_batch": 12
+          },
+          {
+            "page": 38,
+            "current_page": 38,
+            "items": 12,
+            "fingerprint": "2308fc917cce35d1",
+            "added_to_batch": 12
+          },
+          {
+            "page": 39,
+            "current_page": 39,
+            "items": 12,
+            "fingerprint": "e737df44994da9ca",
+            "added_to_batch": 12
+          },
+          {
+            "page": 40,
+            "current_page": 40,
+            "items": 12,
+            "fingerprint": "3eb5fa62ca0ef07e",
+            "added_to_batch": 12
+          },
+          {
+            "page": 41,
+            "current_page": 41,
+            "items": 12,
+            "fingerprint": "2b43e5d2434d3273",
+            "added_to_batch": 12
+          },
+          {
+            "page": 42,
+            "current_page": 42,
+            "items": 12,
+            "fingerprint": "bb62405c2b3ea88c",
+            "added_to_batch": 12
+          },
+          {
+            "page": 43,
+            "current_page": 43,
+            "items": 12,
+            "fingerprint": "aadcd1d2be15e7a0",
+            "added_to_batch": 12
+          },
+          {
+            "page": 44,
+            "current_page": 44,
+            "items": 12,
+            "fingerprint": "e6dcd07f16273319",
+            "added_to_batch": 12
+          },
+          {
+            "page": 45,
+            "current_page": 45,
+            "items": 12,
+            "fingerprint": "897b40d69d8f2cda",
+            "added_to_batch": 12
+          },
+          {
+            "page": 46,
+            "current_page": 46,
+            "items": 12,
+            "fingerprint": "8714513f01234b10",
+            "added_to_batch": 12
+          },
+          {
+            "page": 47,
+            "current_page": 47,
+            "items": 12,
+            "fingerprint": "e97db04601da4ce1",
+            "added_to_batch": 12
+          },
+          {
+            "page": 48,
+            "current_page": 48,
+            "items": 12,
+            "fingerprint": "9507bd4be318ebcf",
+            "added_to_batch": 12
+          },
+          {
+            "page": 49,
+            "current_page": 49,
+            "items": 12,
+            "fingerprint": "699cfa123e3f563d",
+            "added_to_batch": 12
+          },
+          {
+            "page": 50,
+            "current_page": 50,
+            "items": 12,
+            "fingerprint": "8c27e34828b0547b",
+            "added_to_batch": 12
+          },
+          {
+            "page": 51,
+            "current_page": 51,
+            "items": 12,
+            "fingerprint": "507f9a5c96f9f1fb",
+            "added_to_batch": 12
+          },
+          {
+            "page": 52,
+            "current_page": 52,
+            "items": 12,
+            "fingerprint": "d05bea346253d184",
+            "added_to_batch": 12
+          },
+          {
+            "page": 53,
+            "current_page": 53,
+            "items": 12,
+            "fingerprint": "0c538d40d797dd46",
+            "added_to_batch": 12
+          },
+          {
+            "page": 54,
+            "current_page": 54,
+            "items": 12,
+            "fingerprint": "e26d98c54b99687e",
+            "added_to_batch": 12
+          },
+          {
+            "page": 55,
+            "current_page": 55,
+            "items": 12,
+            "fingerprint": "6e855080e7c92ff8",
+            "added_to_batch": 12
+          },
+          {
+            "page": 56,
+            "current_page": 56,
+            "items": 12,
+            "fingerprint": "d5b16d8466d918ed",
+            "added_to_batch": 12
+          },
+          {
+            "page": 57,
+            "current_page": 57,
+            "items": 12,
+            "fingerprint": "23b037c3fc736a8d",
+            "added_to_batch": 12
+          },
+          {
+            "page": 58,
+            "current_page": 58,
+            "items": 12,
+            "fingerprint": "297ea407207c8f4b",
+            "added_to_batch": 12
+          },
+          {
+            "page": 59,
+            "current_page": 59,
+            "items": 12,
+            "fingerprint": "816e6f87bed8e178",
+            "added_to_batch": 12
+          },
+          {
+            "page": 60,
+            "current_page": 60,
+            "items": 12,
+            "fingerprint": "0a35d569e06daf32",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1981,
+            "current_page": 1981,
+            "items": 12,
+            "fingerprint": "a40e8463125cf13a",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1982,
+            "current_page": 1982,
+            "items": 12,
+            "fingerprint": "9188637256ab9f0b",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1983,
+            "current_page": 1983,
+            "items": 12,
+            "fingerprint": "edbac20405bc95ef",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1984,
+            "current_page": 1984,
+            "items": 12,
+            "fingerprint": "854c8aaa905bc26a",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1985,
+            "current_page": 1985,
+            "items": 12,
+            "fingerprint": "9403011e66c7ee1c",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1986,
+            "current_page": 1986,
+            "items": 12,
+            "fingerprint": "0fb348d956a2b297",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1987,
+            "current_page": 1987,
+            "items": 12,
+            "fingerprint": "f5c8de4702d82954",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1988,
+            "current_page": 1988,
+            "items": 12,
+            "fingerprint": "398cd2dcf4ef5c50",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1989,
+            "current_page": 1989,
+            "items": 12,
+            "fingerprint": "9563d801936ddc8f",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1990,
+            "current_page": 1990,
+            "items": 12,
+            "fingerprint": "15f93ae2694cf63c",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1991,
+            "current_page": 1991,
+            "items": 12,
+            "fingerprint": "ead5a62a169276cb",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1992,
+            "current_page": 1992,
+            "items": 12,
+            "fingerprint": "ba0cb1406e107f86",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1993,
+            "current_page": 1993,
+            "items": 12,
+            "fingerprint": "98fc0ca4ca5a733b",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1994,
+            "current_page": 1994,
+            "items": 12,
+            "fingerprint": "556b1a39e2045828",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1995,
+            "current_page": 1995,
+            "items": 12,
+            "fingerprint": "a02d3b42853c62f3",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1996,
+            "current_page": 1996,
+            "items": 12,
+            "fingerprint": "582cc3e261bf15fd",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1997,
+            "current_page": 1997,
+            "items": 12,
+            "fingerprint": "4b03f46af3a58303",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1998,
+            "current_page": 1998,
+            "items": 12,
+            "fingerprint": "7853f6e2d91762f5",
+            "added_to_batch": 12
+          },
+          {
+            "page": 1999,
+            "current_page": 1999,
+            "items": 12,
+            "fingerprint": "e82989582d2b1040",
+            "added_to_batch": 12
+          },
+          {
+            "page": 2000,
+            "current_page": 2000,
+            "items": 12,
+            "fingerprint": "ccda9c6271d435e5",
+            "added_to_batch": 12
+          }
+        ],
+        "status": "page_limit",
+        "max_page": 2000,
+        "stopped_page": 2001,
+        "cycle_completed": true,
+        "restart_page": 61,
+        "search_items": 0,
+        "catalog_items": 960,
         "recent_page_limit": 60,
         "archive_page_limit": 180,
-        "recent_pages": 0,
-        "archive_pages": 0,
-        "next_page": 1981
+        "recent_pages": 60,
+        "archive_pages": 20,
+        "next_page": 61
       },
       "javdb": {
         "archive_from": 129,
@@ -44,25 +603,25 @@
       }
     },
     "previous_total": 71117,
-    "new_to_catalog": 0,
-    "recent_added": 0,
+    "new_to_catalog": 11,
+    "recent_added": 11,
     "archive_added": 0,
-    "total_after": 71117,
+    "total_after": 71128,
     "walker_recent_added": 0,
     "walker_archive_added": 0,
     "walker_discovery_added": 0,
     "walker_unseen_before": 8409,
     "walker_missav_verified": 61,
-    "walker_rejected_missav_404": 8117,
+    "walker_rejected_missav_404": 8118,
     "walker_cached_dead_skipped": 8057,
-    "walker_deferred_unverified": 1,
-    "walker_official_checked": 1,
+    "walker_deferred_unverified": 0,
+    "walker_official_checked": 0,
     "walker_official_added": 0,
     "walker_official_not_found": 0,
-    "walker_official_deferred": 1,
+    "walker_official_deferred": 0,
     "walker_budget_exhausted": false,
     "walker_budget_sec": 150,
-    "walker_elapsed_sec": 109.7,
+    "walker_elapsed_sec": 30.5,
     "primary_links_repaired": 0,
     "walker_official_fastlane_added": 0,
     "walker_official_fastlane_checked": 0,
@@ -176,7 +735,13 @@
   ],
   "channel_retry_at": {
     "missav": {
-      "catalog": 1798199672
+      "search": 1798206283
+    },
+    "javdb": {
+      "search": 1798206283
+    },
+    "supjav": {
+      "category": 1798206283
     }
   }
 }
