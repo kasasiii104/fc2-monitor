@@ -9,8 +9,8 @@
   "missav_cycle_completed_at": "2026-12-30 09:55:10",
   "source_retry_at": {},
   "last_discovery": {
-    "checked_at": "2027-01-01 15:54:06",
-    "found_unique": 647,
+    "checked_at": "2027-01-01 16:45:30",
+    "found_unique": 529,
     "sources": {
       "missav": {
         "archive_from": 1387,
@@ -22,10 +22,10 @@
         "pages": [],
         "status": "access_limited",
         "stopped_page": 1,
-        "search_items": 647,
+        "search_items": 529,
         "catalog_items": 0,
-        "recent_page_limit": 60,
-        "archive_page_limit": 180,
+        "recent_page_limit": 48,
+        "archive_page_limit": 120,
         "recent_pages": 0,
         "archive_pages": 0,
         "next_page": 1387
@@ -47,30 +47,7 @@
     "new_to_catalog": 0,
     "recent_added": 0,
     "archive_added": 0,
-    "total_after": 75243,
-    "walker_recent_added": 0,
-    "walker_archive_added": 0,
-    "walker_discovery_added": 0,
-    "walker_unseen_before": 10290,
-    "walker_missav_verified": 57,
-    "walker_rejected_missav_404": 9978,
-    "walker_cached_dead_skipped": 9921,
-    "walker_deferred_unverified": 0,
-    "walker_official_checked": 0,
-    "walker_official_added": 0,
-    "walker_official_not_found": 0,
-    "walker_official_deferred": 0,
-    "walker_budget_exhausted": false,
-    "walker_budget_sec": 150,
-    "walker_elapsed_sec": 23.7,
-    "primary_links_repaired": 0,
-    "walker_official_fastlane_added": 0,
-    "walker_official_fastlane_checked": 0,
-    "walker_official_fastlane_success": 0,
-    "walker_official_fastlane_failed": 0,
-    "walker_official_fastlane_rejected": 0,
-    "walker_official_fastlane_not_found": 0,
-    "walker_official_fastlane_relinked": 0
+    "total_after": 75243
   },
   "missav_repeated_pages": [
     {
@@ -175,12 +152,9 @@
     }
   ],
   "channel_retry_at": {
-    "javdb": {
-      "search": 1798790062
-    },
     "supjav": {
-      "category": 1798790062,
-      "search": 1798799170
+      "search": 1798799170,
+      "category": 1798833559
     },
     "missav": {
       "catalog": 1798800877
