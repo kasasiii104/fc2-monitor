@@ -1,5 +1,12 @@
 {
   "checks": {
+    "FC2-PPV-5032469": {
+      "status": "unknown",
+      "reason": "access_limited",
+      "http_status": 403,
+      "checked_at": 1798890608,
+      "attempts": 1
+    },
     "FC2-PPV-1494241": {
       "status": "dead",
       "reason": "all_missav_hosts_404",
@@ -290681,25 +290688,18 @@
       "http_status": 404,
       "checked_at": 1796612139,
       "attempts": 3
-    },
-    "FC2-PPV-374216": {
-      "status": "dead",
-      "reason": "all_missav_hosts_404",
-      "http_status": 404,
-      "checked_at": 1796612139,
-      "attempts": 3
     }
   },
   "last_audit": {
-    "at": 1798854497,
+    "at": 1798890608,
     "checked": 1,
     "removed": 0,
     "relinked": 0,
     "protected": 0,
     "unknown": 1,
-    "catalog_before": 75857,
-    "catalog_after": 75857
+    "catalog_before": 76022,
+    "catalog_after": 76022
   },
-  "updated_at": 1798880066,
+  "updated_at": 1798890608,
   "retry_queue": {}
 }
